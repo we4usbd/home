@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের জন্য আমরা - রক্তদান প্ল্যাটফর্ম</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- General/Shared Styles --- */
+        :root {
+            --primary: #e53935;
+            --primary-dark: #c62828;
+            --secondary: #f5f5f5;
+            --text: #333;
+            --text-light: #666;
+            --white: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--text);
+        }
+
+        /* --- Main Page (Home View) Styles --- */
+        #homeView header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .logo i { font-size: 1.8rem; }
+        
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a { text-decoration: none; color: var(--text); font-weight: 500; transition: var(--transition); position: relative; }
+        nav a:hover { color: var(--primary); }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background-color: var(--primary); transition: var(--transition); }
+        nav a:hover::after { width: 100%; }
+        .auth-buttons { display: flex; gap: 15px; }
+
+        .header-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .profile-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .profile-icon:hover {
+            color: var(--primary-dark);
+        }
+
+        .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(229, 57, 53, 0.9), rgba(198, 40, 40, 0.9)), url('https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover; background-position: center; color: var(--white); padding: 100px 0;
+            text-align: center; animation: fadeIn 1s ease;
+        }
+
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; animation: slideUp 0.8s ease; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; animation: slideUp 1s ease; }
+        .hero-buttons { display: flex; justify-content: center; gap: 20px; animation: slideUp 1.2s ease; }
+        
+        .search-section-trigger {
+            background-color: var(--white); padding: 40px 0; margin-top: -50px; border-radius: 15px;
+            box-shadow: var(--shadow); position: relative; z-index: 10; animation: slideUp 0.8s ease; cursor: pointer;
+        }
+
+        .search-container-trigger { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        .search-box-trigger { display: flex; background: var(--white); border-radius: 50px; overflow: hidden; box-shadow: var(--shadow); }
+        .search-input-trigger { flex: 1; padding: 15px 25px; border: none; outline: none; font-size: 1rem; pointer-events: none; }
+        .search-btn-trigger { background: var(--primary); color: var(--white); border: none; padding: 0 30px; transition: var(--transition); pointer-events: none; }
+        .search-btn-trigger i { font-size: 1.1rem; }
+
+        .donor-list-section { padding: 60px 0; }
+        .donors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+        .donor-card {
+            background: var(--white); border-radius: 10px; box-shadow: var(--shadow);
+            padding: 25px; transition: var(--transition);
+        }
+        
+        .donor-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .donor-card .donor-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+            border-bottom: 1px solid #eee; padding-bottom: 15px;
+        }
+        .donor-card .blood-group {
+            background: var(--primary); color: var(--white); width: 50px; height: 50px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; font-weight: 700;
+        }
+        .donor-card .donor-name { font-size: 1.3rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+        .donor-card .donor-info { list-style: none; }
+        .donor-card .donor-info li { margin-bottom: 12px; color: var(--text-light); display: flex; align-items: center; gap: 10px; }
+        .donor-card .donor-info i { color: var(--primary); width: 20px; text-align: center; }
+        .copy-icon { margin-left: auto; cursor: pointer; color: var(--text-light); transition: var(--transition); }
+        .copy-icon:hover { color: var(--primary); }
+
+        footer { background: #2c3e50; color: var(--white); padding: 60px 0 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-column h3 { font-size: 1.3rem; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-column h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 50px; height: 2px; background: var(--primary); }
+        .footer-links { list-style: none; } .footer-links li { margin-bottom: 10px; } .footer-links a { color: #ddd; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; color: var(--white); transition: var(--transition); }
+        .social-links a:hover { background: var(--primary); transform: translateY(-3px); }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; color: #aaa; }
+        
+        .nav-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 1100; }
+        .mobile-nav-window { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(150%); display: flex; align-items: center; gap: 5px; background: rgba(110, 100, 100, 0.3); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.18); padding: 10px; border-radius: 50px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); z-index: 1200; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .mobile-nav-window.open { transform: translateX(-50%) translateY(0); }
+        .mobile-nav-window ul { list-style: none; display: flex; flex-direction: row; gap: 8px; margin: 0; padding: 0; }
+        .mobile-nav-window a { display: block; background: var(--white); color: var(--text); padding: 8px 16px; border-radius: 30px; text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; transition: var(--transition); }
+        .mobile-nav-window a:hover { background-color: #f0f0f0; transform: translateY(-1px); }
+        .close-mobile-nav { cursor: pointer; color: #f0f0f0; font-size: 1.8rem; font-weight: 400; line-height: 1; padding: 0 8px; font-family: Arial, sans-serif; transition: color 0.3s ease; }
+        .close-mobile-nav:hover { color: var(--white); }
+        
+        /* --- Animations --- */
+        @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes cardFadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 992px) { .donors-grid { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: 2.5rem; } }
+        @media (max-width: 768px) { 
+            nav { display: none; } .mobile-menu { display: block; } .donors-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } .hero p { font-size: 1rem; } .hero-buttons { flex-direction: column; align-items: center; } .search-box-trigger { flex-direction: column; border-radius: 15px; } .search-input-trigger { border-radius: 15px 15px 0 0; } .search-btn-trigger { border-radius: 0 0 15px 15px; padding: 15px; }
+        }
+        @media (max-width: 576px) { 
+            .header-content { flex-wrap: wrap; } 
+            .auth-buttons:not(.logged-in) { 
+                margin-top: 15px; 
+                width: 100%; 
+                justify-content: center; 
+            } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Page Content (Home View) -->
+    <div id="homeView">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo"> <i class="fas fa-tint"></i> <span>আমাদের জন্য আমরা</span> </a>
+                    <nav>
+                        <ul>
+                            <li><a href="#home">হোম</a></li>
+                            <li><a href="#donors">রক্তদাতা</a></li>
+                            <li><a href="#">জরুরি যোগাযোগ</a></li>
+                            <li><a href="#">ইমারজেন্সি ব্লাড</a></li>
+                        </ul>
+                    </nav>
+                    <div class="header-actions-right">
+                        <div class="auth-buttons">
+                            <!-- This content will be managed by JavaScript -->
+                        </div>
+                        <div class="mobile-menu"> <i class="fas fa-bars"></i> </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-overlay" id="navOverlay"></div>
+        <div class="mobile-nav-window" id="mobileNavWindow">
+            <ul>
+                <li><a href="#home">হোম</a></li> <li><a href="#donors">রক্তদাতা</a></li> <li><a href="#">জরুরি যোগাযোগ</a></li> <li><a href="#">ইমারজেন্সি ব্লাড</a></li>
+            </ul>
+            <div class="close-mobile-nav" id="closeMobileNav">&times;</div>
+        </div>
+
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>জীবন বাঁচাতে রক্ত দিন</h1>
+                    <p><b>amader-jonno-amra.com</b> -এ যোগ দিন এবং জরুরী অবস্থায় রক্তের প্রয়োজনীয়তা মেটাতে সাহায্য করুন। আপনার একটি রক্তদান একটি জীবন বাঁচাতে পারে।</p>
+                    <div class="hero-buttons">
+                        <a href="search.html" class="btn btn-primary" id="findBloodBtn">রক্ত খুঁজুন</a>
+                        <button class="btn btn-outline" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">জরুরি যোগাযোগ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section-trigger" id="searchSectionTrigger">
+            <div class="search-container-trigger">
+                <div class="search-box-trigger">
+                    <input type="text" class="search-input-trigger" placeholder="রক্তের গ্রুপ, অবস্থান বা শহর লিখুন...">
+                    <button class="search-btn-trigger"><i class="fas fa-search"></i> খুঁজুন</button>
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <section class="donor-list-section" id="donors">
+                <div class="container">
+                    <h2 class="section-title">রক্তদাতাদের তালিকা</h2>
+                    <div class="donors-grid" id="mainDonorsGrid">
+                        <!-- Donor cards will be dynamically loaded here or fetched via API -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column"><h3>আমাদের জন্য আমরা</h3><p>জীবন বাঁচাতে রক্ত দিন। আমাদের প্ল্যাটফর্ম জরুরী অবস্থায় রক্তের প্রয়োজনীয়তা মেটাতে সাহায্য করে।</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+                    <div class="footer-column"><h3>লিংকস</h3><ul class="footer-links"><li><a href="#home">হোম</a></li><li><a href="#donors">রক্তদাতা</a></li><li><a href="#">জরুরি যোগাযোগ</a></li><li><a href="#">ইমারজেন্সি ব্লাড</a></li></ul></div>
+                    <div class="footer-column"><h3>সহায়তা</h3><ul class="footer-links"><li><a href="#">সাপোর্ট</a></li><li><a href="#">জরুরী যোগাযোগ</a></li><li><a href="rules.html">রক্তদানের নিয়ম</a></li></ul></div>
+                    <div class="footer-column"><h3>যোগাযোগ</h3><ul class="footer-links"><li><i class="fas fa-map-marker-alt"></i> ঢাকা, বাংলাদেশ</li><li><i class="fas fa-phone"></i> +880 1XXX-XXXXXX</li><li><i class="fas fa-envelope"></i> info@bloodlink.com</li></ul></div>
+                </div>
+                <div class="copyright"><p>&copy; ২০২৫ আমাদের জন্য আমরা. সকল অধিকার সংরক্ষিত।</p></div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Scripts ---
+            const mobileMenuIcon = document.querySelector('.mobile-menu');
+            const mobileNavWindow = document.getElementById('mobileNavWindow');
+            const closeMobileNavBtn = document.getElementById('closeMobileNav');
+            const navOverlay = document.getElementById('navOverlay');
+            const mobileNavLinks = mobileNavWindow.querySelectorAll('a');
+
+            // --- Login/Logout Management ---
+            const authButtonsContainer = document.querySelector('.auth-buttons');
+
+            // HTML for login button and profile icon
+            const loginButtonHTML = `<a href="log_in.html" class="btn btn-primary">লগ ইন / সাইন আপ</a>`;
+            const profileIconHTML = `<a href="profile.html" id="profileLink" class="profile-icon" title="প্রোফাইল"><i class="fas fa-user-circle"></i></a>`; // Changed href to profile.html
+
+            const showLoginButton = () => {
+                authButtonsContainer.innerHTML = loginButtonHTML;
+                authButtonsContainer.classList.remove('logged-in');
+            };
+
+            const showProfileIcon = () => {
+                authButtonsContainer.innerHTML = profileIconHTML;
+                authButtonsContainer.classList.add('logged-in');
+                
+                const profileLink = document.getElementById('profileLink');
+                if (profileLink) {
+                    profileLink.addEventListener('click', (e) => {
+                        // Check if the user is trying to navigate to profile.html or logout (simulation)
+                        if(e.target.closest('a').getAttribute('href') === 'profile.html') {
+                             // Allow navigation to profile.html
+                             // If Shift/Ctrl is held down, we can assume it's a real navigation request
+                             // For simplicity and to follow the prompt, we'll only prevent default for the simulation
+                             // The user MUST click here to initiate the simulated logout now, 
+                             // not just click the profile icon.
+                             
+                             // To keep the original simulation (logout), we'll add an alert for logout:
+                             if (!e.ctrlKey && !e.shiftKey) { // Simple hack to allow navigation with modifier key
+                                e.preventDefault();
+                                // Redirect to profile.html if the user wants to see the profile
+                                window.location.href = 'profile.html';
+                                
+                                // To simulate logout:
+                                // alert('লগআউট সফল হয়েছে (সিমুলেশন)। পেজ এখন রিফ্রেশ হবে।');
+                                // localStorage.setItem('isLoggedIn', 'false');
+                                // window.location.reload();
+                                // return;
+                             }
+                        }
+                    });
+                }
+            };
+
+            // Check login state on page load and display the correct element
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showProfileIcon();
+            } else {
+                showLoginButton();
+            }
+
+            // --- Smooth Scrolling for anchor links ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) { window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' }); }
+                });
+            });
+
+            // --- Mobile Menu Functionality ---
+            const openMobileMenu = () => { navOverlay.style.display = 'block'; mobileNavWindow.classList.add('open'); };
+            const closeMobileMenu = () => { navOverlay.style.display = 'none'; mobileNavWindow.classList.remove('open'); };
+            mobileMenuIcon.addEventListener('click', openMobileMenu);
+            closeMobileNavBtn.addEventListener('click', closeMobileMenu);
+            navOverlay.addEventListener('click', closeMobileMenu);
+            mobileNavLinks.forEach(link => { link.addEventListener('click', closeMobileMenu); });
+
+            // --- FIXED: Added locationData object ---
+            const locationData = { "barishal": { "districts": { "barguna": { "name": "বরগুনা", "upazilas": ["আমতলী", "বরগুনা সদর", "বামনা", "বেতাগী", "পাথরঘাটা", "তালতলী"] }, "barishal": { "name": "বরিশাল", "upazilas": ["আগৈলঝাড়া", "বাবুগঞ্জ", "বাকেরগঞ্জ", "বানারীপাড়া", "গৌরনদী", "হিজলা", "বরিশাল সদর", "মেহেন্দিগঞ্জ", "মুলাদী", "উজিরপুর"] }, "bhola": { "name": "ভোলা", "upazilas": ["ভোলা সদর", "বোরহানউদ্দিন", "চরফ্যাশন", "দৌলতখান", "লালমোহন", "মনপুরা", "তজুমদ্দিন"] }, "jhalokati": { "name": "ঝালকাঠি", "upazilas": ["ঝালকাঠি সদর", "কাঁঠালিয়া", "নলছিটি", "রাজাপুর"] }, "patuakhali": { "name": "পটুয়াখালী", "upazilas": ["বাউফল", "দশমিনা", "গলাচিপা", "কলাপাড়া", "মির্জাগঞ্জ", "পটুয়াখালী সদর", "দুমকি", "রাঙ্গাবালী"] }, "pirojpur": { "name": "পিরোজপুর", "upazilas": ["ভান্ডারিয়া", "কাউখালী", "মঠবাড়িয়া", "নাজিরপুর", "নেছারাবাদ", "পিরোজপুর সদর", "জিয়ানগর"] } } }, "chattogram": { "districts": { "bandarban": { "name": "বান্দরবান", "upazilas": ["আলীকদম", "বান্দরবান সদর", "লামা", "নাইক্ষ্যংছড়ি", "রোয়াংছড়ি", "রুমা", "থানচি"] }, "brahmanbaria": { "name": "ব্রাহ্মণবাড়িয়া", "upazilas": ["আখাউড়া", "বাঞ্ছারামপুর", "ব্রাহ্মণবাড়িয়া সদর", "কসবা", "নবীনগর", "নাসিরনগর", "সরাইল", "আশুগঞ্জ", "বিজয়নগর"] }, "chandpur": { "name": "চাঁদপুর", "upazilas": ["চাঁদপুর সদর", "ফরিদগঞ্জ", "হাইমচর", "হাজীগঞ্জ", "কচুয়া", "মতলব উত্তর", "মতলব দক্ষিণ", "শাহরাস্তি"] }, "chattogram": { "name": "চট্টগ্রাম", "upazilas": ["আনোয়ারা", "বাঁশখালী", "বোয়ালখালী", "চন্দনাইশ", "ফটিকছড়ি", "হাটহাজারী", "কর্ণফুলী", "লোহাগাড়া", "মীরসরাই", "পটিয়া", "রাঙ্গুনিয়া", "রাউজান", "সন্দ্বীপ", "সাতকানিয়া", "সীতাকুণ্ড"] }, "cumilla": { "name": "কুমিল্লা", "upazilas": ["বরুড়া", "ব্রাহ্মণপাড়া", "বুড়িচং", "চান্দিনা", "চৌদ্দগ্রাম", "দাউদকান্দি", "দেবিদ্বার", "হোমনা", "লাকসাম", "মনোহরগঞ্জ", "মেঘনা", "মুরাদনগর", "নাঙ্গলকোট", "কুমিল্লা সদর", "সদর দক্ষিণ", "তিতাস"] }, "coxs_bazar": { "name": "কক্সবাজার", "upazilas": ["চকরিয়া", "কক্সবাজার সদর", "কুতুবদিয়া", "মহেশখালী", "রামু", "টেকনাফ", "উখিয়া", "পেকুয়া", "ঈদগাঁও"] }, "feni": { "name": "ফেনী", "upazilas": ["ছাগলনাইয়া", "দাগনভূঞা", "ফেনী সদর", "পরশুরাম", "সোনাগাজী", "ফুলগাজী"] }, "khagrachhari": { "name": "খাগড়াছড়ি", "upazilas": ["দীঘিনালা", "খাগড়াছড়ি সদর", "লক্ষ্মীছড়ি", "মহালছড়ি", "মানিকছড়ি", "মাটিরাঙ্গা", "পানছড়ি", "রামগড়"] }, "lakshmipur": { "name": "লক্ষ্মীপুর", "upazilas": ["লক্ষ্মীপুর সদর", "কমলনগর", "রায়পুর", "রামগঞ্জ", "রামগতি"] }, "noakhali": { "name": "নোয়াখালী", "upazilas": ["বেগমগঞ্জ", "চাটখিল", "কোম্পানীগঞ্জ", "হাতিয়া", "সেনবাগ", "সুবর্ণচর", "নোয়াখালী সদর", "কবিরহাট"] }, "rangamati": { "name": "রাঙ্গামাটি", "upazilas": ["বাঘাইছড়ি", "বরকল", "কাপ্তাই", "জুড়াছড়ি", "লংগদু", "নানিয়ারচর", "রাজস্থলী", "রাঙ্গামাটি সদর", "কাউখালী", "বিলাইছড়ি"] } } }, "dhaka": { "districts": { "dhaka": { "name": "ঢাকা", "upazilas": ["সাভার", "ধামরাই", "কেরানীগঞ্জ", "নবাবগঞ্জ", "দোহার"] }, "faridpur": { "name": "ফরিদপুর", "upazilas": ["ফরিদপুর সদর", "আলফাডাঙ্গা", "বোয়ালমারী", "সদরপুর", "নগরকান্দা", "ভাঙ্গা", "চরভদ্রাসন", "মধুখালী", "সালথা"] }, "gazipur": { "name": "গাজীপুর", "upazilas": ["গাজীপুর সদর", "কালিয়াকৈর", "কালীগঞ্জ", "কাপাসিয়া", "শ্রীপুর"] }, "gopalganj": { "name": "গোপালগঞ্জ", "upazilas": ["গোপালগঞ্জ সদর", "কাশিয়ানী", "কোটালীপাড়া", "মুকসুদপুর", "টুঙ্গীপাড়া"] }, "kishoreganj": { "name": "কিশোরগঞ্জ", "upazilas": ["অষ্টগ্রাম", "বাজিতপুর", "ভৈরব", "হোসেনপুর", "ইটনা", "কটিয়াদী", "করিমগঞ্জ", "কিশোরগঞ্জ সদর", "কুলিয়ারচর", "মিঠামইন", "নিকলী", "পাকুন্দিয়া", "তাড়াইল"] }, "madaripur": { "name": "মাদারীপুর", "upazilas": ["কালকিনি", "মাদারীপুর সদর", "রাজৈর", "শিবচর", "ডাসার"] }, "manikganj": { "name": "মানিকগঞ্জ", "upazilas": ["দৌলতপুর", "ঘিওর", "হরিরামপুর", "মানিকগঞ্জ সদর", "সাটুরিয়া", "শিবালয়", "সিঙ্গাইর"] }, "munshiganj": { "name": "মুন্সিগঞ্জ", "upazilas": ["গজারিয়া", "লৌহজং", "মুন্সিগঞ্জ সদর", "সিরাজদিখান", "শ্রীনগর", "টঙ্গিবাড়ী"] }, "narayanganj": { "name": "নারায়ণগঞ্জ", "upazilas": ["আড়াইহাজার", "বন্দর", "নারায়ণগঞ্জ সদর", "রূপগঞ্জ", "সোনারগাঁও"] }, "narsingdi": { "name": "নরসিংদী", "upazilas": ["বেলাব", "মনোহরদী", "নরসিংদী সদর", "পলাশ", "রায়পুরা", "শিবপুর"] }, "rajbari": { "name": "রাজবাড়ী", "upazilas": ["বালিয়াকান্দি", "গোয়ালন্দ", "পাংশা", "রাজবাড়ী সদর", "কালুখালী"] }, "shariatpur": { "name": "শরীয়তপুর", "upazilas": ["ভেদরগঞ্জ", "ডামুড্যা", "গোসাইরহাট", "নড়িয়া", "শরীয়তপুর সদর", "জাজিরা"] }, "tangail": { "name": "টাঙ্গাইল", "upazilas": ["বাসাইল", "ভুঞাপুর", "দেলদুয়ার", "ধনবাড়ী", "ঘাটাইল", "গোপালপুর", "মধুপুর", "মির্জাপুর", "নাগরপুর", "সখিপুর", "টাঙ্গাইল সদর", "কালিহাতী"] } } }, "khulna": { "districts": { "bagerhat": { "name": "বাগেরহাট", "upazilas": ["বাগেরহাট সদর", "চিতলমারী", "ফকিরহাট", "কচুয়া", "মোল্লাহাট", "মোংলা", "মোরেলগঞ্জ", "রামপাল", "শরণখোলা"] }, "chuadanga": { "name": "চুয়াডাঙ্গা", "upazilas": ["আলমডাঙ্গা", "চুয়াডাঙ্গা সদর", "দামুড়হুদা", "জীবননগর"] }, "jashore": { "name": "যশোর", "upazilas": ["অভয়নগর", "বাঘারপাড়া", "চৌগাছা", "ঝিকরগাছা", "কেশবপুর", "যশোর সদর", "মণিরামপুর", "শার্শা"] }, "jhenaidah": { "name": "ঝিনাইদহ", "upazilas": ["হরিণাকুণ্ডু", "ঝিনাইদহ সদর", "কালীগঞ্জ", "কোটচাঁদপুর", "মহেশপুর", "শৈলকুপা"] }, "khulna": { "name": "খুলনা", "upazilas": ["বটিয়াঘাটা", "দাকোপ", "দিঘলিয়া", "ডুমুরিয়া", "ফুলতলা", "কয়রা", "পাইকগাছা", "রূপসা", "তেরখাদা"] }, "kushtia": { "name": "কুষ্টিয়া", "upazilas": ["ভেড়ামারা", "দৌলতপুর", "খোকসা", "কুমারখালী", "কুষ্টিয়া সদর", "মিরপুর"] }, "magura": { "name": "মাগুরা", "upazilas": ["মাগুরা সদর", "মহম্মদপুর", "শালিখা", "শ্রীপুর"] }, "meherpur": { "name": "মেহেরপুর", "upazilas": ["গাংনী", "মেহেরপুর সদর", "মুজিবনগর"] }, "narail": { "name": "নড়াইল", "upazilas": ["কালিয়া", "লোহাগড়া", "নড়াইল সদর"] }, "satkhira": { "name": "সাতক্ষীরা", "upazilas": ["আশাশুনি", "দেবহাটা", "কলারোয়া", "সাতক্ষীরা সদর", "শ্যামনগর", "তালা", "কালিগঞ্জ"] } } }, "mymensingh": { "districts": { "jamalpur": { "name": "জামালপুর", "upazilas": ["বকশীগঞ্জ", "দেওয়ানগঞ্জ", "ইসলামপুর", "জামালপুর সদর", "মাদারগঞ্জ", "মেলান্দহ", "সরিষাবাড়ী"] }, "mymensingh": { "name": "ময়মনসিংহ", "upazilas": ["ভালুকা", "ত্রিশাল", "হালুয়াঘাট", "ফুলপুর", "ধোবাউড়া", "ময়মনসিংহ সদর", "মুক্তাগাছা", "ফুলবাড়ীয়া", "গফরগাঁও", "ঈশ্বরগঞ্জ", "নান্দাইল", "গৌরীপুর", "তারাকান্দা"] }, "netrokona": { "name": "নেত্রকোণা", "upazilas": ["বারহাট্টা", "দুর্গাপুর", "খালিয়াজুরী", "কলমাকান্দা", "কেন্দুয়া", "মদন", "মোহনগঞ্জ", "নেত্রকোণা সদর", "পূর্বধলা", "আটপাড়া"] }, "sherpur": { "name": "শেরপুর", "upazilas": ["ঝিনাইগাতী", "নকলা", "নালিতাবাড়ী", "শেরপুর সদর", "শ্রীবরদী"] } } }, "rajshahi": { "districts": { "bogra": { "name": "বগুড়া", "upazilas": ["আদমদীঘি", "বগুড়া সদর", "ধুনট", "দুপচাঁচিয়া", "গাবতলী", "কাহালু", "নন্দীগ্রাম", "সারিয়াকান্দি", "শাজাহানপুর", "শেরপুর", "শিবগঞ্জ", "সোনাতলা"] }, "joypurhat": { "name": "জয়পুরহাট", "upazilas": ["আক্কেলপুর", "জয়পুরহাট সদর", "কালাই", "ক্ষেতলাল", "পাঁচবিবি"] }, "naogaon": { "name": "নওগাঁ", "upazilas": ["আত্রাই", "বদলগাছী", "ধামইরহাট", "মান্দা", "মহাদেবপুর", "নওগাঁ সদর", "নিয়ামতপুর", "পত্নীতলা", "পোরশা", "রানীনগর", "সাপাহার"] }, "natore": { "name": "নাটোর", "upazilas": ["বাগাতিপাড়া", "বড়াইগ্রাম", "গুরুদাসপুর", "লালপুর", "নাটোর সদর", "সিংড়া", "নলডাঙ্গা"] }, "chapainawabganj": { "name": "চাঁপাইনবাবগঞ্জ", "upazilas": ["ভোলাহাট", "গোমস্তাপুর", "নাচোল", "নবাবগঞ্জ সদর", "শিবগঞ্জ"] }, "pabna": { "name": "পাবনা", "upazilas": ["আটঘরিয়া", "বেড়া", "ভাঙ্গুড়া", "চাটমোহর", "ফরিদপুর", "ঈশ্বরদী", "পাবনা সদর", "সাঁথিয়া", "সুজানগর"] }, "rajshahi": { "name": "রাজশাহী", "upazilas": ["বাঘা", "বাগমারা", "চারঘাট", "দুর্গাপুর", "গোদাগাড়ী", "মোহনপুর", "পবা", "পুঠিয়া", "তানোর"] }, "sirajganj": { "name": "সিরাজগঞ্জ", "upazilas": ["বেলকুচি", "চৌহালি", "কামারখন্দ", "কাজীপুর", "রায়গঞ্জ", "শাহজাদপুর", "সিরাজগঞ্জ সদর", "তাড়াশ", "উল্লাপাড়া"] } } }, "rangpur": { "districts": { "dinajpur": { "name": "দিনাজপুর", "upazilas": ["বিরামপুর", "বীরগঞ্জ", "বিরল", "বোচাগঞ্জ", "চিরিরবন্দর", "ফুলবাড়ী", "ঘোড়াঘাট", "হাকিমপুর", "কাহারোল", "খানসামা", "দিনাজপুর সদর", "নবাবগঞ্জ", "পার্বতীপুর"] }, "gaibandha": { "name": "গাইবান্ধা", "upazilas": ["ফুলছড়ি", "গাইবান্ধা সদর", "গোবিন্দগঞ্জ", "পলাশবাড়ী", "সাদুল্লাপুর", "সাঘাটা", "সুন্দরগঞ্জ"] }, "kurigram": { "name": "কুড়িগ্রাম", "upazilas": ["ভুরুঙ্গামারী", "চর রাজিবপুর", "চিলমারী", "ফুলবাড়ী", "কুড়িগ্রাম সদর", "নাগেশ্বরী", "রাজারহাট", "রৌমারী", "উলিপুর"] }, "lalmonirhat": { "name": "লালমনিরহাট", "upazilas": ["আদিতমারী", "হাতীবান্ধা", "কালীগঞ্জ", "লালমনিরহাট সদর", "পাটগ্রাম"] }, "nilphamari": { "name": "নীলফামারী", "upazilas": ["ডিমলা", "ডোমার", "জলঢাকা", "কিশোরগঞ্জ", "নীলফামারী সদর", "সৈয়দপুর"] }, "panchagarh": { "name": "পঞ্চগড়", "upazilas": ["আটোয়ারী", "বোদা", "দেবীগঞ্জ", "পঞ্চগড় সদর", "তেতুলিয়া"] }, "rangpur": { "name": "রংপুর", "upazilas": ["বদরগঞ্জ", "গঙ্গাচড়া", "কাউনিয়া", "রংপুর সদর", "মিঠাপুকুর", "পীরগাছা", "পীরগঞ্জ", "তারাগঞ্জ"] }, "thakurgaon": { "name": "ঠাকুরগাঁও", "upazilas": ["বালিয়াডাঙ্গী", "হরিপুর", "পীরগঞ্জ", "রানীশংকৈল", "ঠাকুরগাঁও সদর"] } } }, "sylhet": { "districts": { "habiganj": { "name": "হবিগঞ্জ", "upazilas": ["আজমিরীগঞ্জ", "বাহুবল", "বানিয়াচং", "চুনারুঘাট", "হবিগঞ্জ সদর", "লাখাই", "মাধবপুর", "নবীগঞ্জ"] }, "moulvibazar": { "name": "মৌলভীবাজার", "upazilas": ["বড়লেখা", "জুড়ী", "কমলগঞ্জ", "কুলাউড়া", "মৌলভীবাজার সদর", "রাজনগর", "শ্রীমঙ্গল"] }, "sunamganj": { "name": "সুনামগঞ্জ", "upazilas": ["বিশ্বম্ভরপুর", "ছাতক", "দিরাই", "ধর্মপাশা", "দোয়ারাবাজার", "জগন্নাথপুর", "জামালগঞ্জ", "শাল্লা", "সুনামগঞ্জ সদর", "তাহিরপুর", "দক্ষিণ সুনামগঞ্জ", "মধ্যনগর"] }, "sylhet": { "name": "সিলেট", "upazilas": ["বালাগঞ্জ", "বিয়ানীবাজার", "বিশ্বনাথ", "কোম্পানীগঞ্জ", "ফেঞ্চুগঞ্জ", "গোলাপগঞ্জ", "গোয়াইনঘাট", "জৈন্তাপুর", "কানাইঘাট", "সিলেট সদর", "জকিগঞ্জ", "দক্ষিণ সুরমা", "ওসমানীনগর"] } } } };
+
+            // --- Function to generate a donor card from data ---
+            function createDonorCard(data) {
+                // --- FIXED: Use locationData to get Bengali district name ---
+                const districtName = locationData[data.division]?.districts[data.district]?.name || data.district;
+                const locationText = data.upazila && districtName ? `${data.upazila}, ${districtName}` : 'অবস্থান অজ্ঞাত';
+                const lastDonationDate = data.neverDonated ? 'কখনও দেননি' : new Date(data.lastDonation).toLocaleDateString('bn-BD-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                const card = document.createElement('div');
+                card.className = 'donor-card';
+                card.setAttribute('data-blood-group', data.bloodGroup); // For sorting
+
+                card.innerHTML = `
+                    <div class="donor-header">
+                        <div class="blood-group">${data.bloodGroup}</div>
+                        <span class="donor-name"><i class="fas fa-user-circle"></i> ${data.name}</span>
+                    </div>
+                    <ul class="donor-info">
+                        <li><i class="fas fa-map-marker-alt"></i> ${locationText}</li>
+                        <li><i class="fas fa-calendar-alt"></i> শেষ রক্তদান: ${lastDonationDate}</li>
+                        <li><i class="fas fa-phone"></i> মোবাইল: <span class="phone-number">${data.mobile}</span> <i class="far fa-copy copy-icon"></i></li>
+                    </ul>
+                `;
+                return card;
+            }
+
+            // --- Donor Card Loading and Sorting Functionality ---
+            function loadAndSortDonors() {
+                const mainDonorGrid = document.getElementById('mainDonorsGrid');
+                if (!mainDonorGrid) return;
+
+                // 1. Get all existing cards (which are none initially, but good practice)
+                let donorCards = Array.from(mainDonorGrid.querySelectorAll('.donor-card'));
+                
+                // 2. Load the user's published card (if any)
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                const isPublished = localStorage.getItem('isProfilePublished') === 'true';
+                const userProfileData = localStorage.getItem('userProfile');
+
+                if (isLoggedIn && isPublished && userProfileData) {
+                    try {
+                        const data = JSON.parse(userProfileData);
+                        // Provide sensible defaults for location/donation data if missing
+                        data.upazila = data.upazila || 'সাভার';
+                        data.district = data.district || 'ঢাকা';
+                        data.lastDonation = data.lastDonation || '2025-07-10';
+                        data.neverDonated = data.neverDonated !== undefined ? data.neverDonated : false;
+
+                        const userCard = createDonorCard(data);
+                        donorCards.push(userCard); // Add the user's card to the list
+                    } catch (e) {
+                        console.error("Error parsing user profile data:", e);
+                    }
+                }
+                
+                // 3. Sort the cards (O- at the end, AB- at the beginning, as per blood group priority)
+                const bloodGroupPriority = ['AB-', 'B-', 'A-', 'O-', 'AB+', 'B+', 'A+', 'O+'];
+                
+                donorCards.sort((cardA, cardB) => {
+                    const bloodGroupA = cardA.getAttribute('data-blood-group') || cardA.querySelector('.blood-group').textContent.trim();
+                    const bloodGroupB = cardB.getAttribute('data-blood-group') || cardB.querySelector('.blood-group').textContent.trim();
+                    return bloodGroupPriority.indexOf(bloodGroupA) - bloodGroupPriority.indexOf(bloodGroupB);
+                });
+                
+                // 4. Clear the grid and re-add sorted cards
+                mainDonorGrid.innerHTML = ''; 
+                donorCards.forEach(card => {
+                    mainDonorGrid.appendChild(card);
+                    
+                    // 5. Attach copy functionality
+                    const copyIcon = card.querySelector('.copy-icon');
+                    if (copyIcon) {
+                        copyIcon.addEventListener('click', () => {
+                            const phoneNumber = card.querySelector('.phone-number').innerText; 
+                            navigator.clipboard.writeText(phoneNumber)
+                                .then(() => { alert(`'${phoneNumber}' নম্বরটি কপি করা হয়েছে।`); })
+                                .catch(err => { console.error('Could not copy text: ', err); alert('নম্বরটি কপি করা যায়নি।'); });
+                        });
+                    }
+                });
+            }
+
+            // --- Link search triggers to search.html ---
+            const searchSectionTrigger = document.getElementById('searchSectionTrigger');
+            if(searchSectionTrigger) {
+                searchSectionTrigger.addEventListener('click', () => {
+                    window.location.href = 'search.html';
+                });
+            }
+
+            // Call the new load and sort function
+            loadAndSortDonors(); 
+        });
+    </script>
+</body>
+</html>
